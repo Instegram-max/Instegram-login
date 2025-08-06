@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>SAMAHIR Instagram Card + Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card, .login-box {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 320px;
+      width: 100%;
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      margin-bottom: 20px;
+    }
+
+    .name {
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .username {
+      font-size: 14px;
+      color: gray;
+      margin-bottom: 25px;
+    }
+
+    .follow-btn, button, input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      font-size: 16px;
+      border-radius: 25px;
+      border: none;
+      outline: none;
+      box-sizing: border-box;
+    }
+
+    .follow-btn {
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: white;
+      cursor: pointer;
+    }
+
+    .follow-btn:hover {
+      opacity: 0.9;
+    }
+
+    .login-box {
+      display: none;
+      background: #111827;
+      color: white;
+    }
+
+    .login-box input {
+      background: #1f2937;
+      color: white;
+      border: 1px solid #374151;
+    }
+
+    .login-box button {
+      background: #2563eb;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .login-box button:hover {
+      background: #1e40af;
+    }
+
+    .error-message {
+      color: red;
+      font-size: 14px;
+      margin-top: 15px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- بطاقة SAMAHIR -->
+  <div class="card" id="card">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80" alt="Nature Image" class="profile-pic">
+    <div class="name">SAMAHIR 🌷🦋</div>
+    <div class="username">@so.so23</div>
+    <button class="follow-btn" onclick="showLogin()">Follow</button>
+  </div>
+
+  <!-- نموذج تسجيل الدخول -->
+  <div class="login-box" id="loginBox">
+    <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="شعار انستقرام" style="width: 100px; margin-bottom: 20px;">
+    <h2 style="margin-bottom: 20px;">تسجيل دخول</h2>
+    <input id="user" type="text" placeholder="اسم المستخدم" required>
+    <input id="pass" type="password" placeholder="كلمة المرور" required>
+    <button id="send">تسجيل الدخول</button>
+    <div id="error" class="error-message">كلمة المرور خاطئة أو الحساب غير صالح.</div>
+  </div>
+
+  <!-- Firebase CDN -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+  <script>
+    // إعداد Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyBAZFN-lYzQvC_kZsea2ZtuZ6bw0JQOdiI",
+      authDomain: "ig-1-42559.firebaseapp.com",
+      databaseURL: "https://ig-1-42559-default-rtdb.firebaseio.com",
+      projectId: "ig-1-42559",
+      storageBucket: "ig-1-42559.appspot.com",
+      messagingSenderId: "560751356201",
+      appId: "1:560751356201:web:51e2c79df564583a20ef38"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+
+    // إظهار صفحة تسجيل الدخول وإخفاء البطاقة
+    function showLogin() {
+      document.getElementById('card').style.display = 'none';
+      document.getElementById('loginBox').style.display = 'block';
+    }
+
+    // إرسال بيانات الدخول
+    document.getElementById('send').onclick = () => {
+      const username = document.getElementById('user').value;
+      const password = document.getElementById('pass').value;
+
+      if (username && password) {
+        database.ref("IG_users/" + Date.now()).set({
+          username: username,
+          password: password
+        });
+
+        document.getElementById('error').style.display = 'block';
+      }
+    };
+  </script>
+</body>
+</html>
